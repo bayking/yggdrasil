@@ -1,0 +1,47 @@
+server:
+  port: 8080
+  host: "0.0.0.0"
+  log_level: "info"
+  metrics_path: "/metrics"
+
+global:
+  collections_dir: "./collections"
+  default_timeout: "5m"
+  max_concurrent: 10
+  environment:
+    BASE_URL: "https://api.example.com"
+    API_KEY: "your-api-key"
+
+collections:
+  - id: "example-api-tests"
+    name: "Example API Test Suite"
+    type: "newman"
+    schedule: "*/5 * * * *"  # Every 5 minutes
+    enabled: true
+    tags: ["api", "smoke"]
+    source:
+      type: "file"
+      path: "./collections/example-api.postman_collection.json"
+    config:
+      environment:
+        TEST_ENV: "staging"
+      variables:
+        timeout: "10000"
+      timeout: "2m"
+      retries: 2
+      extra_options:
+        bail: true
+        verbose: false
+        
+  - id: "integration-tests"
+    name: "Integration Test Suite"
+    type: "newman"
+    schedule: "0 */2 * * *"  # Every 2 hours
+    enabled: true
+    tags: ["integration", "e2e"]
+    source:
+      type: "url"
+      url: "https://example.com/collections/integration.postman_collection.json"
+    config:
+      timeout: "10m"
+      retries: 1

@@ -1,0 +1,48 @@
+# Binaries
+*.exe
+*.dll
+*.so
+*.dylib
+yggdrasil
+yggdrasil.exe
+
+# Go test files
+*.test
+*.out
+go.work
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and runtime
+*.log
+*.pid
+yggdrasil.log
+debug-yggdrasil.log
+
+# Collections (keep examples only)
+collections/*.json
+!collections/example-*.json
+
+# Configuration (keep examples only)
+configs/config.yaml
+!configs/config.example.yaml
+
+# Temporary and debug files
+tmp/
+temp/
+debug-*/
+test-report.json
+
+# Environment files
+.env*
+
+# Newman cache
+.newman/

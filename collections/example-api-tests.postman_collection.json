@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Example API Tests",
+    "description": "Sample API tests for Yggdrasil demonstration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "updatedAt": "2025-08-11T13:00:00.000Z"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is less than 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "",
+              "pm.test('Response has required fields', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('status');",
+              "    pm.expect(jsonData).to.have.property('service');",
+              "    pm.expect(jsonData.status).to.eql('healthy');",
+              "    pm.expect(jsonData.service).to.eql('yggdrasil');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/health",
+          "host": ["{{BASE_URL}}"],
+          "path": ["health"]
+        },
+        "description": "Check if the API is healthy"
+      }
+    },
+    {
+      "name": "Get Configuration",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Configuration has server settings', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('server');",
+              "    pm.expect(jsonData.server).to.have.property('port');",
+              "    pm.expect(jsonData.server).to.have.property('host');",
+              "});",
+              "",
+              "pm.test('Configuration has global settings', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('global');",
+              "    pm.expect(jsonData.global).to.have.property('max_concurrent');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/config",
+          "host": ["{{BASE_URL}}"],
+          "path": ["config"]
+        },
+        "description": "Retrieve current configuration"
+      }
+    },
+    {
+      "name": "Check Metrics Endpoint",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response is Prometheus format', function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.include('# HELP');",
+              "    pm.expect(responseText).to.include('# TYPE');",
+              "});",
+              "",
+              "pm.test('Contains Yggdrasil metrics', function () {",
+              "    const responseText = pm.response.text();",
+              "    pm.expect(responseText).to.include('yggdrasil_');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/metrics",
+          "host": ["{{BASE_URL}}"],
+          "path": ["metrics"]
+        },
+        "description": "Check Prometheus metrics endpoint"
+      }
+    },
+    {
+      "name": "Scheduler Jobs Status",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has jobs property', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('jobs');",
+              "    pm.expect(jsonData.jobs).to.be.an('object');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/scheduler/jobs",
+          "host": ["{{BASE_URL}}"],
+          "path": ["scheduler", "jobs"]
+        },
+        "description": "Get scheduler jobs status"
+      }
+    },
+    {
+      "name": "Executor Statistics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has executor stats', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('active_jobs');",
+              "    pm.expect(jsonData).to.have.property('total_jobs');",
+              "    pm.expect(jsonData.active_jobs).to.be.a('number');",
+              "});",
+              "",
+              "pm.test('Active jobs is non-negative', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.active_jobs).to.be.at.least(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/executor/stats",
+          "host": ["{{BASE_URL}}"],
+          "path": ["executor", "stats"]
+        },
+        "description": "Get executor statistics"
+      }
+    },
+    {
+      "name": "Test HTTPBin GET",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response time is acceptable', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(5000);",
+              "});",
+              "",
+              "pm.test('Response contains origin', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('origin');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "User-Agent",
+            "value": "Yggdrasil-Test"
+          }
+        ],
+        "url": {
+          "raw": "https://httpbin.org/get",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["get"]
+        },
+        "description": "Test external API call to HTTPBin"
+      }
+    },
+    {
+      "name": "Test HTTPBin POST",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Posted data is echoed back', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.json).to.have.property('test');",
+              "    pm.expect(jsonData.json.test).to.eql('yggdrasil');",
+              "});",
+              "",
+              "pm.test('Content-Type header was sent', function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.headers).to.have.property('Content-Type');",
+              "    pm.expect(jsonData.headers['Content-Type']).to.include('application/json');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"test\": \"yggdrasil\",\n  \"timestamp\": \"{{$timestamp}}\",\n  \"environment\": \"{{TEST_ENV}}\"\n}"
+        },
+        "url": {
+          "raw": "https://httpbin.org/post",
+          "protocol": "https",
+          "host": ["httpbin", "org"],
+          "path": ["post"]
+        },
+        "description": "Test external API POST to HTTPBin"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:9090",
+      "description": "Base URL for the API"
+    },
+    {
+      "key": "TEST_ENV",
+      "value": "development",
+      "description": "Test environment name"
+    }
+  ]
+}
