@@ -1,6 +1,10 @@
 # Yggdrasil - Continuous API Testing Server
 
-High-performance Go server for continuous API testing with Postman collections. Runs tests in background on schedules, exposing Prometheus metrics for monitoring.
+**The Problem**: Integration tests are development killers. They slow down local development cycles, bloat CI/CD pipelines, and interrupt deep work with flaky, time-consuming test runs. Traditional approaches force developers to wait for integration tests during development or consume precious pipeline resources in test environments.
+
+**Our Solution**: Yggdrasil runs integration tests continuously in the background, completely separate from development and deployment workflows. By exposing test results as Prometheus metrics, teams can monitor API health, create alerts for regressions, and visualize trends without sacrificing development velocity or pipeline efficiency.
+
+High-performance Go server that executes test suites (starting with Postman collections) on configurable schedules, freeing developers from integration testing overhead while maintaining comprehensive API monitoring through metrics-driven observability.
 
 ## Features
 

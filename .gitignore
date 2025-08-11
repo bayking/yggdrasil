@@ -46,3 +46,6 @@ test-report.json
 
 # Newman cache
 .newman/
+
+# Claude Code project instructions
+CLAUDE.md
