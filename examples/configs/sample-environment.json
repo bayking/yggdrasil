@@ -1,0 +1,27 @@
+{
+  "id": "12345678-1234-1234-1234-123456789abc",
+  "name": "Sample Environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://jsonplaceholder.typicode.com",
+      "enabled": true
+    },
+    {
+      "key": "api_token",
+      "value": "your-api-token-here",
+      "enabled": true
+    },
+    {
+      "key": "timeout",
+      "value": "5000",
+      "enabled": true
+    },
+    {
+      "key": "retry_count",
+      "value": "3",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

@@ -1,0 +1,56 @@
+server:
+  port: 9090
+  host: "0.0.0.0"
+  metrics_path: "/metrics"
+  log_level: "info"
+
+global:
+  collections_dir: "./collections"
+  max_concurrent_tests: 10
+  default_timeout: "30s"
+
+collections:
+  - id: "sample-api-tests"
+    name: "Sample API Tests"
+    type: "newman"
+    schedule: "0 */5 * * * *"  # Every 5 minutes
+    source:
+      type: "file"
+      path: "./examples/collections/sample-api-tests.postman_collection.json"
+    config:
+      environment_file: "./examples/configs/sample-environment.json"
+      timeout: "30s"
+      iterations: 1
+      delay_request: "0ms"
+      bail: false
+      suppress_exit_code: true
+      reporters: ["json"]
+      
+  - id: "health-check"
+    name: "Health Check Tests"
+    type: "newman"
+    schedule: "0 * * * * *"  # Every minute
+    source:
+      type: "url"
+      url: "https://api.example.com/collections/health-check.json"
+    config:
+      environment:
+        base_url: "https://api.example.com"
+        api_version: "v1"
+      timeout: "10s"
+      iterations: 1
+      
+  - id: "integration-tests"
+    name: "Full Integration Suite"
+    type: "newman"
+    schedule: "0 0 */4 * * *"  # Every 4 hours
+    source:
+      type: "file"
+      path: "./collections/integration-suite.postman_collection.json"
+    config:
+      environment_file: "./configs/production.postman_environment.json"
+      timeout: "2m"
+      iterations: 3
+      delay_request: "500ms"
+      bail: true
+      reporters: ["json", "cli"]
